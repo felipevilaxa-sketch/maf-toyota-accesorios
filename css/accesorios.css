@@ -1,0 +1,192 @@
+/* =========================================================
+   Sección "Financia hoy los accesorios de tu Toyota"
+   Reemplaza al módulo "Toma el control del crédito…".
+   Usa los mismos tokens del sitio: Rubik, rojo MAF, gris 4,
+   tarjetas blancas con radio 10 y sombra suave.
+   ========================================================= */
+#accesorios {
+  --acc-red: #eb0a1e;
+  --acc-black: #000;
+  --acc-negro: #222323;
+  --acc-grey1: #878e9f;
+  --acc-grey2: #535862;
+  --acc-grey4: #f8f8f8;
+  font-family: Rubik, sans-serif;
+  padding: 48px 0 0;
+}
+
+#accesorios .acc {
+  display: grid;
+  grid-template-columns: 560px minmax(0, 1fr);
+  grid-template-areas:
+    "head  logo"
+    "cards .";
+  column-gap: 48px;
+  row-gap: 32px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;           /* recorta la foto y el degradado al borde redondeado */
+  border-radius: 15px;        /* mismo radio que las tarjetas de planes */
+  padding: 48px;
+  /* Foto de fondo: ajustada al alto del bloque y anclada a la derecha (el auto queda a la derecha) */
+  background: var(--acc-grey4) url("../assets/img/accesorios-toyota-amplia.webp") no-repeat right bottom / auto 100%;
+}
+/* Degradado gris → transparente para que textos y tarjetas se lean sobre el cielo */
+#accesorios .acc::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg,
+    var(--acc-grey4) 0%,
+    var(--acc-grey4) 28%,
+    rgba(248, 248, 248, .8) 38%,
+    rgba(248, 248, 248, 0) 52%);
+}
+
+/* --- Encabezado --- */
+#accesorios .acc__head { grid-area: head; align-self: center; }
+
+#accesorios .acc__title {
+  margin: 0 0 16px;
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 500;
+  color: var(--acc-black);
+}
+#accesorios .acc__title span { color: var(--acc-red); }
+
+#accesorios .acc__lead {
+  margin: 0;
+  max-width: 520px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--acc-grey1);
+}
+
+/* --- Logo Toyota Accesorios --- */
+#accesorios .acc__logo {
+  grid-area: logo;
+  justify-self: end;
+  align-self: start;      /* arriba, sobre el cielo de la foto */
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+}
+
+/* --- Tarjetas de beneficios --- */
+#accesorios .acc__cards {
+  grid-area: cards;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#accesorios .acc-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 20px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 4px 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+#accesorios .acc-card__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: var(--acc-red);
+}
+#accesorios .acc-card__icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#accesorios .acc-card__title {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--acc-negro);
+}
+
+#accesorios .acc-card__text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--acc-grey2);
+}
+
+/* --- Foto ---
+   Desktop: la foto es el fondo de .acc (ver arriba), así que esta imagen se oculta.
+   Tablet/mobile: se muestra como bloque, encuadrada en el auto. */
+#accesorios .acc__media {
+  grid-area: media;
+  display: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 72% 70%;
+  border-radius: 10px;
+}
+
+#accesorios hr { margin: 48px 0 0; }
+
+/* --- Desktop angosto: el bloque es más estrecho, se corre la foto para que el auto no quede bajo las tarjetas --- */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  #accesorios .acc { background-position: right -70px bottom; }
+}
+
+/* --- Tablet --- */
+@media (max-width: 991.98px) {
+  #accesorios .acc {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "logo"
+      "head"
+      "media"
+      "cards";
+    row-gap: 24px;
+    padding: 40px 32px;
+  }
+  /* Sin foto de fondo: la foto pasa a ser un bloque propio */
+  #accesorios .acc { background: var(--acc-grey4); }
+  #accesorios .acc::before { content: none; }
+  #accesorios .acc__media { display: block; }
+  #accesorios .acc__logo { justify-self: start; max-width: 280px; }
+}
+
+/* --- Mobile --- */
+@media (max-width: 767.98px) {
+  #accesorios { padding-top: 32px; }
+  #accesorios .acc { padding: 32px 16px; margin: 0 8px; }  /* mismo margen lateral que el aviso legal */
+  #accesorios .acc__logo { justify-self: center; max-width: 240px; }
+  #accesorios .acc__media { aspect-ratio: 4 / 3; object-position: 68% 78%; }
+  #accesorios .acc__head { text-align: center; }
+  #accesorios .acc__title { font-size: 28px; line-height: 34px; }
+  #accesorios .acc__lead { margin: 0 auto; font-size: 15px; line-height: 21px; }
+  #accesorios .acc__cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #accesorios .acc-card {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: center;
+    padding: 16px;
+  }
+  #accesorios .acc-card__icon { grid-row: span 2; margin: 0; }
+  #accesorios .acc-card__title { margin-bottom: 4px; }
+  #accesorios hr { margin-top: 32px; }
+}
