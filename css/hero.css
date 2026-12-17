@@ -1,0 +1,14 @@
+/* Hero: difumina los bordes derecho e inferior de la imagen para que el corte no se vea recto.
+   Capas de la máscara (de arriba hacia abajo):
+   1. Difuminado inferior corto (se intersecta con el resultado de 2 + 3).
+   2. Franja superior sólida: protege el logo MAF; se suma al difuminado derecho.
+   3. Difuminado derecho. */
+.hero-fade {
+  --fade-bottom: linear-gradient(to bottom, #000 91%, transparent 100%);
+  --keep-logo: linear-gradient(to bottom, #000 25%, transparent 36%);
+  --fade-right: linear-gradient(to right, #000 82%, transparent 100%);
+  -webkit-mask-image: var(--fade-bottom), var(--keep-logo), var(--fade-right);
+  -webkit-mask-composite: source-in, source-over;
+  mask-image: var(--fade-bottom), var(--keep-logo), var(--fade-right);
+  mask-composite: intersect, add;
+}
