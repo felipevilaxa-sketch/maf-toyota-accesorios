@@ -17,21 +17,22 @@
 
 #accesorios .acc {
   display: grid;
-  grid-template-columns: 560px minmax(0, 1fr);
+  grid-template-columns: 550px minmax(0, 1fr);
   grid-template-areas:
     "head  logo"
     "cards .";
-  column-gap: 48px;
+  column-gap: 40px;
   row-gap: 32px;
   position: relative;
   isolation: isolate;
   overflow: hidden;           /* recorta la foto y el degradado al borde redondeado */
   border-radius: 15px;        /* mismo radio que las tarjetas de planes */
-  padding: 48px;
-  /* Foto de fondo: ajustada al alto del bloque y anclada a la derecha (el auto queda a la derecha) */
-  background: var(--acc-grey4) url("../assets/img/accesorios-toyota-amplia.webp") no-repeat right bottom / auto 100%;
+  padding: 58px 40px;
+  /* Foto de fondo: ajustada al alto del bloque y corrida a la derecha, para que la camioneta
+     quede completa entre las tarjetas y el borde (nada de la gráfica la tapa) */
+  background: var(--acc-grey4) url("../assets/img/accesorios-hilux-amplia.webp") no-repeat right -284px bottom / auto 100%;
 }
-/* Degradado gris → transparente para que textos y tarjetas se lean sobre el cielo */
+/* Degradado gris → transparente para que textos y tarjetas se lean sobre los árboles */
 #accesorios .acc::before {
   content: "";
   position: absolute;
@@ -39,9 +40,9 @@
   z-index: -1;
   background: linear-gradient(90deg,
     var(--acc-grey4) 0%,
-    var(--acc-grey4) 28%,
-    rgba(248, 248, 248, .8) 38%,
-    rgba(248, 248, 248, 0) 52%);
+    var(--acc-grey4) 36%,
+    rgba(248, 248, 248, .85) 45%,
+    rgba(248, 248, 248, 0) 55%);
 }
 
 /* --- Encabezado --- */
@@ -49,6 +50,7 @@
 
 #accesorios .acc__title {
   margin: 0 0 16px;
+  max-width: 470px;           /* corta antes de "accesorios": el título no pisa los árboles */
   font-size: 40px;
   line-height: 48px;
   font-weight: 500;
@@ -70,8 +72,9 @@
   justify-self: end;
   align-self: start;      /* arriba, sobre el cielo de la foto */
   width: 100%;
-  max-width: 280px;
+  max-width: 250px;
   height: auto;
+  margin: -34px 0 0;
 }
 
 /* --- Tarjetas de beneficios --- */
@@ -137,21 +140,15 @@
   display: none;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 1983 / 793;   /* foto completa */
   object-fit: cover;
-  object-position: 72% 70%;
   border-radius: 10px;
 }
 
 #accesorios hr { margin: 48px 0 0; }
 
-/* --- Desktop angosto: el bloque es más estrecho, se corre la foto para que el auto no quede bajo las tarjetas --- */
-@media (min-width: 992px) and (max-width: 1199.98px) {
-  #accesorios .acc { background-position: right -70px bottom; }
-}
-
-/* --- Tablet --- */
-@media (max-width: 991.98px) {
+/* --- Tablet y desktop angosto: la camioneta no cabe junto a las tarjetas, la foto va en su propio bloque --- */
+@media (max-width: 1199.98px) {
   #accesorios .acc {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
@@ -166,7 +163,8 @@
   #accesorios .acc { background: var(--acc-grey4); }
   #accesorios .acc::before { content: none; }
   #accesorios .acc__media { display: block; }
-  #accesorios .acc__logo { justify-self: start; max-width: 280px; }
+  #accesorios .acc__title { max-width: none; }
+  #accesorios .acc__logo { justify-self: start; max-width: 280px; margin: 0; }
 }
 
 /* --- Mobile --- */
@@ -174,7 +172,7 @@
   #accesorios { padding-top: 32px; }
   #accesorios .acc { padding: 32px 16px; margin: 0 8px; }  /* mismo margen lateral que el aviso legal */
   #accesorios .acc__logo { justify-self: center; max-width: 240px; }
-  #accesorios .acc__media { aspect-ratio: 4 / 3; object-position: 68% 78%; }
+  #accesorios .acc__media { aspect-ratio: 4 / 3; object-position: 56% 50%; }
   #accesorios .acc__head { text-align: center; }
   #accesorios .acc__title { font-size: 28px; line-height: 34px; }
   #accesorios .acc__lead { margin: 0 auto; font-size: 15px; line-height: 21px; }
